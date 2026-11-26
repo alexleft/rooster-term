@@ -118,8 +118,7 @@ pub fn show(ui: &mut Ui, state: &mut ManagerState, profiles: &[Profile]) -> Opti
 fn background_menu(ui: &mut Ui, action: &mut Option<ManagerAction>) {
     let size = ui.available_size().max(egui::vec2(0.0, 40.0));
     let response = ui.allocate_response(size, egui::Sense::click());
-    response
-        .widget_info(|| egui::WidgetInfo::labeled(egui::Role::List, true, tr("Session list")));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::List, true, tr("Session list")));
     response.context_menu(|ui| {
         let mut item = |ui: &mut Ui, label: &str, chosen: ManagerAction| {
             if ui.button(label).clicked() {
@@ -192,7 +191,10 @@ fn profile_ui(
             profile.host,
             profile.effective_port(),
             if show_folder && !profile.folder.is_empty() {
-                format!("\n{}", tr_fmt("in {folder}", &[("folder", &profile.folder)]))
+                format!(
+                    "\n{}",
+                    tr_fmt("in {folder}", &[("folder", &profile.folder)])
+                )
             } else {
                 String::new()
             }

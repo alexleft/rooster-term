@@ -793,9 +793,8 @@ impl VaultController {
                 SyncEvent::ConnectionTested(res) => {
                     if let Some(VaultModal::SyncSettings(st)) = &mut self.modal {
                         st.testing = false;
-                        st.test_result = Some(
-                            res.map(|()| tr("Connection & credentials verified.").to_owned()),
-                        );
+                        st.test_result =
+                            Some(res.map(|()| tr("Connection & credentials verified.").to_owned()));
                     }
                 }
                 SyncEvent::RemoteInspected(res) => {
@@ -909,9 +908,7 @@ impl VaultController {
         if !self.enabled {
             if ui
                 .button(tr("🔒 Enable Vault"))
-                .on_hover_text(tr(
-                    "Initialize SM4-GCM encrypted vault & multi-device sync",
-                ))
+                .on_hover_text(tr("Initialize SM4-GCM encrypted vault & multi-device sync"))
                 .clicked()
             {
                 self.open_onboarding(false);
@@ -1498,11 +1495,8 @@ impl VaultController {
                         .map(|s| s.header.vault_id.clone())
                         .unwrap_or_default();
                     ui.label(
-                        RichText::new(tr_fmt(
-                            "Remote Vault Detected: {id}",
-                            &[("id", &vault_id)],
-                        ))
-                        .color(theme::TERMINAL_CYAN),
+                        RichText::new(tr_fmt("Remote Vault Detected: {id}", &[("id", &vault_id)]))
+                            .color(theme::TERMINAL_CYAN),
                     );
                     ui.add_space(6.0);
                     ui.horizontal(|ui| {
@@ -1569,12 +1563,14 @@ impl VaultController {
                                 {
                                     if state.new_password.len() < 8 {
                                         state.error = Some(
-                                            tr("New password must be at least 8 characters.").into(),
+                                            tr("New password must be at least 8 characters.")
+                                                .into(),
                                         );
                                         return;
                                     }
                                     if *state.new_password != *state.confirm_new_password {
-                                        state.error = Some(tr("New passwords do not match.").into());
+                                        state.error =
+                                            Some(tr("New passwords do not match.").into());
                                         return;
                                     }
                                     Some(state.new_password.clone())
@@ -2137,17 +2133,13 @@ impl VaultController {
                     Ok(()) => {
                         state.error = None;
                         let path = export_path.display().to_string();
-                        state.status = Some(tr_fmt(
-                            "Exported public key to {path}",
-                            &[("path", &path)],
-                        ));
+                        state.status =
+                            Some(tr_fmt("Exported public key to {path}", &[("path", &path)]));
                     }
                     Err(e) => {
                         let err = e.to_string();
-                        state.error = Some(tr_fmt(
-                            "Failed to export .pub: {err}",
-                            &[("err", &err)],
-                        ));
+                        state.error =
+                            Some(tr_fmt("Failed to export .pub: {err}", &[("err", &err)]));
                     }
                 }
             }
@@ -2275,10 +2267,8 @@ impl VaultController {
                 if used_by.is_empty() {
                     ui.add(
                         egui::Label::new(
-                            RichText::new(tr(
-                                "Independent key (not linked to any session yet)",
-                            ))
-                            .weak(),
+                            RichText::new(tr("Independent key (not linked to any session yet)"))
+                                .weak(),
                         )
                         .wrap(),
                     );
@@ -3078,7 +3068,8 @@ impl VaultController {
             .store
             .try_lock()
             .map_err(|_| "Vault store busy".to_owned())?;
-        let entropy = rooster_vault::parse_mnemonic(verified_mnemonic).map_err(|e| e.to_string())?;
+        let entropy =
+            rooster_vault::parse_mnemonic(verified_mnemonic).map_err(|e| e.to_string())?;
         let dek = rooster_vault::crypto::generate_dek();
         let kdf = rooster_vault::Argon2Params::default();
         let pw_salt = rooster_vault::crypto::generate_salt();
@@ -3267,7 +3258,10 @@ impl VaultController {
                 std::fs::read_to_string(&expanded).map_err(|e| {
                     let path = expanded.display().to_string();
                     let err = e.to_string();
-                    tr_fmt("Failed to read {path}: {err}", &[("path", &path), ("err", &err)])
+                    tr_fmt(
+                        "Failed to read {path}: {err}",
+                        &[("path", &path), ("err", &err)],
+                    )
                 })?
             }
         };

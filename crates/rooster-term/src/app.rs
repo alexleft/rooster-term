@@ -1730,10 +1730,7 @@ impl RoosterApp {
             ctx.open_url(egui::OpenUrl::new_tab(url));
         }
         let dir_str = dir.display().to_string();
-        self.notify(
-            tr_fmt("Scripts are in {dir}", &[("dir", &dir_str)]),
-            false,
-        );
+        self.notify(tr_fmt("Scripts are in {dir}", &[("dir", &dir_str)]), false);
     }
 
     fn toggle_broadcast(&mut self) {
@@ -2888,10 +2885,7 @@ impl RoosterApp {
                     .profile(id)
                     .map(Profile::display_name)
                     .unwrap_or_default();
-                let msg = tr_fmt(
-                    "Delete the saved session \"{name}\"?",
-                    &[("name", &name)],
-                );
+                let msg = tr_fmt("Delete the saved session \"{name}\"?", &[("name", &name)]);
                 match dialogs::confirm(
                     ctx,
                     "delete-profile",

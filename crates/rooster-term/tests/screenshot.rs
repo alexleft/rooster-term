@@ -260,8 +260,9 @@ fn render_failed_tab() {
     std::fs::create_dir_all(not_a_key.parent().unwrap()).unwrap();
     std::fs::write(&not_a_key, "not a key\n").unwrap();
 
-    let mut app = RoosterApp::with_config(Config::default(), None, Arc::new(MemoryStore::default()))
-        .with_known_hosts(known_hosts);
+    let mut app =
+        RoosterApp::with_config(Config::default(), None, Arc::new(MemoryStore::default()))
+            .with_known_hosts(known_hosts);
     app.quick.host = "127.0.0.1".into();
     app.quick.port = server.addr.port().to_string();
     app.quick.user = TEST_USER.into();

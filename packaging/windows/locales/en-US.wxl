@@ -1,0 +1,8 @@
+<WixLocalization Culture="en-us" xmlns="http://schemas.microsoft.com/wix/2006/localization">
+  <String Id="CargoPackagerLanguage">1033</String>
+  <String Id="CargoPackagerCodepage">1252</String>
+  <String Id="LaunchApp">Launch Rooster Term</String>
+  <String Id="DowngradeErrorMessage">A newer version of Rooster Term is already installed.</String>
+  <String Id="PathEnvVarFeature">Add Rooster Term and rooster-cli to the system PATH environment variable.</String>
+  <String Id="InstallAppFeature">Install Rooster Term and rooster-cli.</String>
+</WixLocalization>

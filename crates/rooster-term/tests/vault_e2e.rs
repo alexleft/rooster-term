@@ -23,6 +23,15 @@ fn screenshot_dir() -> PathBuf {
     dir
 }
 
+fn maybe_save_screenshot(harness: &mut Harness<'_, RoosterApp>, filename: &str) {
+    if std::env::var_os("ROOSTER_SAVE_SCREENSHOTS").is_none() {
+        return;
+    }
+    if let Ok(img) = harness.render() {
+        let _ = img.save(screenshot_dir().join(filename));
+    }
+}
+
 #[test]
 fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     let dir = tempfile::tempdir().unwrap();
@@ -42,8 +51,10 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     let disk_key_path = dir.path().join("qcloud_kapros");
     std::fs::write(&disk_key_path, disk_key_pem.as_str()).unwrap();
 
+    let mut cfg = Config::default();
+    cfg.settings.language = rooster_core::Language::En;
     let app = RoosterApp::with_config(
-        Config::default(),
+        cfg,
         Some(loc.path.clone()),
         Arc::new(MemoryStore::default()),
     )
@@ -97,10 +108,8 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
         assert!(matches!(km.import_inspection, Some(Ok(_))));
     }
 
-    // Render Import view screenshot if wgpu is available.
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_import.png"));
-    }
+    // Render Import view screenshot if opted in.
+    maybe_save_screenshot(&mut harness, "vault_keys_import.png");
 
     // 4. Click "Import & Deduplicate into Vault".
     harness
@@ -124,16 +133,12 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     };
 
     // Render Detail view screenshot!
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_detail.png"));
-    }
+    maybe_save_screenshot(&mut harness, "vault_keys_detail.png");
 
     // 5. Switch to "+ Generate", verify passphrase mismatch check, then generate a new key.
     harness.get_by_label("+ Generate").click();
     settle(&mut harness);
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_generate.png"));
-    }
+    maybe_save_screenshot(&mut harness, "vault_keys_generate.png");
     {
         let Some(VaultModal::KeysManager(ref mut km)) =
             harness.state_mut().vault.as_mut().unwrap().modal
@@ -167,9 +172,7 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     );
 
     // Render Detail view with 2 keys in the left sidebar!
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_detail_two.png"));
-    }
+    maybe_save_screenshot(&mut harness, "vault_keys_detail_two.png");
 
     // 6. Export .pub via native SaveFile picker.
     let export_pub_path = dir.path().join("exported.pub");
@@ -214,9 +217,7 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     // File MUST NOT be written before verifying the master password.
     assert!(!export_priv_path.exists());
     // Render screenshot of the step-up password verification prompt.
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_export_auth.png"));
-    }
+    maybe_save_screenshot(&mut harness, "vault_keys_export_auth.png");
 
     // Wrong password must fail and NOT export the key.
     {
@@ -276,9 +277,7 @@ fn e2e_managed_ssh_keys_import_browse_detail_generate_rename_delete() {
     settle(&mut harness);
     harness.get_by_label("🗑 Delete Key").click();
     settle(&mut harness);
-    if let Ok(img) = harness.render() {
-        let _ = img.save(screenshot_dir().join("vault_keys_delete_confirm.png"));
-    }
+    maybe_save_screenshot(&mut harness, "vault_keys_delete_confirm.png");
     harness.get_by_label("Confirm Delete Key").click();
     settle(&mut harness);
     assert_eq!(

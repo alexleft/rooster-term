@@ -87,7 +87,9 @@ END
 }
 
 fn parse_semver(v: &str) -> (u16, u16, u16) {
-    let mut parts = v.split(['.', '-', '+']).filter_map(|p| p.parse::<u16>().ok());
+    let mut parts = v
+        .split(['.', '-', '+'])
+        .filter_map(|p| p.parse::<u16>().ok());
     let maj = parts.next().unwrap_or(0);
     let min = parts.next().unwrap_or(0);
     let pat = parts.next().unwrap_or(0);

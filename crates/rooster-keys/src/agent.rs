@@ -50,7 +50,9 @@ impl Agent {
         let (path, dir) = match path {
             Some(path) => (path, None),
             None => {
-                let dir = tempfile::Builder::new().prefix("rooster-agent-").tempdir()?;
+                let dir = tempfile::Builder::new()
+                    .prefix("rooster-agent-")
+                    .tempdir()?;
                 (dir.path().join("agent.sock"), Some(dir))
             }
         };

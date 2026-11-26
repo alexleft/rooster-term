@@ -387,8 +387,9 @@ async fn run(
                 request.host,
                 request.serial.describe()
             )));
-            let transport = rooster_protocols::serial::SerialTransport::open(&request.host, options)
-                .map_err(|e| Failure::new(format!("Could not open the serial port: {e}")))?;
+            let transport =
+                rooster_protocols::serial::SerialTransport::open(&request.host, options)
+                    .map_err(|e| Failure::new(format!("Could not open the serial port: {e}")))?;
             pump(transport, commands, sink, &request).await
         }
     }

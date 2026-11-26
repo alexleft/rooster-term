@@ -800,7 +800,10 @@ impl SessionTab {
                             (tr_fmt("Script {name} stopped.", &[("name", &name)]), false)
                         }
                         Err(e) => (
-                            tr_fmt("Script {name} failed: {err}", &[("name", &name), ("err", &e)]),
+                            tr_fmt(
+                                "Script {name} failed: {err}",
+                                &[("name", &name), ("err", &e)],
+                            ),
                             true,
                         ),
                     };
@@ -1085,7 +1088,11 @@ impl SessionTab {
                 let max_str = MAX_RECONNECTS.to_string();
                 tr_fmt(
                     "Connection lost. Reconnecting in {secs}s (attempt {attempt} of {max})…",
-                    &[("secs", &secs), ("attempt", &attempt_str), ("max", &max_str)],
+                    &[
+                        ("secs", &secs),
+                        ("attempt", &attempt_str),
+                        ("max", &max_str),
+                    ],
                 )
             }
             TabState::Closed(Some(code)) => {
@@ -1156,9 +1163,7 @@ impl SessionTab {
                     );
                     if ui
                         .button(tr("Detach (Esc)"))
-                        .on_hover_text(tr(
-                            "Detach cleanly and keep tmux running on the server",
-                        ))
+                        .on_hover_text(tr("Detach cleanly and keep tmux running on the server"))
                         .clicked()
                     {
                         detach = true;

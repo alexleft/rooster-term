@@ -115,15 +115,33 @@ fn catalog(locale: Locale) -> Option<&'static Catalog> {
 
     match locale {
         Locale::En => None,
-        Locale::ZhCn => Some(ZH_CN.get_or_init(|| load_catalog(include_str!("../assets/locales/zh-CN.json")))),
-        Locale::ZhTw => Some(ZH_TW.get_or_init(|| load_catalog(include_str!("../assets/locales/zh-TW.json")))),
-        Locale::Ja => Some(JA.get_or_init(|| load_catalog(include_str!("../assets/locales/ja.json")))),
-        Locale::Ko => Some(KO.get_or_init(|| load_catalog(include_str!("../assets/locales/ko.json")))),
-        Locale::De => Some(DE.get_or_init(|| load_catalog(include_str!("../assets/locales/de.json")))),
-        Locale::Fr => Some(FR.get_or_init(|| load_catalog(include_str!("../assets/locales/fr.json")))),
-        Locale::Es => Some(ES.get_or_init(|| load_catalog(include_str!("../assets/locales/es.json")))),
-        Locale::Ru => Some(RU.get_or_init(|| load_catalog(include_str!("../assets/locales/ru.json")))),
-        Locale::PtBr => Some(PT_BR.get_or_init(|| load_catalog(include_str!("../assets/locales/pt-BR.json")))),
+        Locale::ZhCn => {
+            Some(ZH_CN.get_or_init(|| load_catalog(include_str!("../assets/locales/zh-CN.json"))))
+        }
+        Locale::ZhTw => {
+            Some(ZH_TW.get_or_init(|| load_catalog(include_str!("../assets/locales/zh-TW.json"))))
+        }
+        Locale::Ja => {
+            Some(JA.get_or_init(|| load_catalog(include_str!("../assets/locales/ja.json"))))
+        }
+        Locale::Ko => {
+            Some(KO.get_or_init(|| load_catalog(include_str!("../assets/locales/ko.json"))))
+        }
+        Locale::De => {
+            Some(DE.get_or_init(|| load_catalog(include_str!("../assets/locales/de.json"))))
+        }
+        Locale::Fr => {
+            Some(FR.get_or_init(|| load_catalog(include_str!("../assets/locales/fr.json"))))
+        }
+        Locale::Es => {
+            Some(ES.get_or_init(|| load_catalog(include_str!("../assets/locales/es.json"))))
+        }
+        Locale::Ru => {
+            Some(RU.get_or_init(|| load_catalog(include_str!("../assets/locales/ru.json"))))
+        }
+        Locale::PtBr => {
+            Some(PT_BR.get_or_init(|| load_catalog(include_str!("../assets/locales/pt-BR.json"))))
+        }
     }
 }
 
@@ -152,7 +170,10 @@ pub fn parse_locale_tag(tag: &str) -> Option<Locale> {
         return None;
     }
     let without_encoding = trimmed.split('.').next().unwrap_or(trimmed);
-    let without_modifier = without_encoding.split('@').next().unwrap_or(without_encoding);
+    let without_modifier = without_encoding
+        .split('@')
+        .next()
+        .unwrap_or(without_encoding);
     let normalized = without_modifier.to_ascii_lowercase().replace('_', "-");
     if normalized.is_empty() || normalized == "c" || normalized == "posix" {
         return None;

@@ -1447,10 +1447,7 @@ fn new_version_banner_can_be_skipped() {
     let api = release_api(NEWER);
     let mut cfg = Config::default();
     cfg.settings.check_updates = true;
-    let app = f
-        .app(cfg)
-        .with_update_api(api.clone())
-        .with_update_check();
+    let app = f.app(cfg).with_update_api(api.clone()).with_update_check();
     let mut harness = harness(app);
     wait_for(&mut harness, "banner", |app| app.update_banner.is_some());
     settle(&mut harness);
@@ -1828,7 +1825,9 @@ fn builtin_agent_logs_into_sessions() {
     type_into(
         &mut harness,
         "Key file",
-        &rooster_testkit::key_path("id_ed25519").display().to_string(),
+        &rooster_testkit::key_path("id_ed25519")
+            .display()
+            .to_string(),
     );
     harness.get_by_label("Load key").click();
     settle(&mut harness);

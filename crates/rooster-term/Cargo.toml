@@ -73,6 +73,19 @@ resources = ["../../LICENSE", "../../target/notices/THIRD-PARTY-LICENSES.html"]
 # "rooster", so new versions upgrade old installs (see the template).
 [package.metadata.packager.wix]
 template = "../../packaging/windows/main.wxs"
+banner-path = "../../packaging/windows/wix-banner.bmp"
+dialog-image-path = "../../packaging/windows/wix-dialog.bmp"
+languages = [
+    { identifier = "en-US", path = "../../packaging/windows/locales/en-US.wxl" },
+    { identifier = "zh-CN", path = "../../packaging/windows/locales/zh-CN.wxl" },
+]
+
+[package.metadata.packager.nsis]
+header-image = "../../packaging/windows/nsis-header.bmp"
+sidebar-image = "../../packaging/windows/nsis-sidebar.bmp"
+installer-icon = "../../packaging/icons/rooster.ico"
+display-language-selector = true
+languages = ["English", "SimpChinese", "TradChinese", "Japanese", "Korean", "French", "Spanish", "PortugueseBR"]
 
 # RPM (cargo generate-rpm -p crates/rooster-term).
 [package.metadata.generate-rpm]

@@ -91,10 +91,7 @@ impl KeyGenerator {
                 ui.heading(tr("Key generator"));
                 ui.add_space(10.0);
                 if let Some((line, path)) = &self.result {
-                    ui.label(tr_fmt(
-                        "Saved to {path} and {path}.pub.",
-                        &[("path", path)],
-                    ));
+                    ui.label(tr_fmt("Saved to {path} and {path}.pub.", &[("path", path)]));
                     ui.label(tr(
                         "Add this public key to ~/.ssh/authorized_keys on your servers:",
                     ));
