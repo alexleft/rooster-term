@@ -4,6 +4,16 @@
 
 本文件记录 **Rooster Term** 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号自 `v0.7.0` 起严格遵循 `major.minor.patch`（[语义化版本规范](https://semver.org/lang/zh-CN/)）。
 
+## [0.7.1] - 2026-11-27
+
+### 新增
+
+- **VI 品牌化与多语言 Windows 安装包：** 新增符合统一视觉规范的 WiX 横幅/对话框侧边栏位图（`wix-banner.bmp`、`wix-dialog.bmp`）、中英文 WiX 本地化文件（`en-US.wxl`、`zh-CN.wxl`）及兼容代码页 `936` 的 `LICENSE.rtf`，补充桌面快捷方式图标绑定与 8 语言 NSIS 安装器配置（`nsis-header.bmp`、`nsis-sidebar.bmp`）。
+
+### 修复
+
+- **无头 CI 与非英语系统测试兼容性：** 将 `crates/rooster-term/tests/vault_e2e.rs` 中的 `wgpu` 截图渲染改为由 `ROOSTER_SAVE_SCREENSHOTS` 按需触发，显式固定测试语言为 `Language::En`，并统一全工作区 `cargo fmt --all` 代码格式。
+
 ## [0.7.0] - 2026-11-27
 
 基于 [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh) 迭代发展而来的首个 **Rooster Term**（`rooster-term`）版本。
@@ -23,4 +33,5 @@
 - **统一视觉识别系统：** 将 VI 规范展示板、矢量 SVG、全尺寸透明 PNG、`.ico` 与 `icon-64.rgba` 统一为卡通几何多面体“五彩大公鸡”形象。
 - **版本管理规范：** 工作区版本号升级至 `0.7.0`，正式执行 `major.minor.patch` 语义化版本管理。
 
+[0.7.1]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.1
 [0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0

@@ -4752,7 +4752,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-cli"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -4769,7 +4769,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-core"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "proptest",
  "serde",
@@ -4782,7 +4782,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-keys"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "aes",
  "argon2",
@@ -4803,7 +4803,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-protocols"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "aes",
  "base64ct",
@@ -4822,7 +4822,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-sftp"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "rooster-protocols",
  "rooster-testkit",
@@ -4834,7 +4834,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-sync"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "async-trait",
  "base64ct",
@@ -4858,7 +4858,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-term"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "arboard",
  "chrono",
@@ -4891,7 +4891,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-terminal"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "alacritty_terminal",
  "criterion",
@@ -4901,7 +4901,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-testkit"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "futures",
  "hex",
@@ -4913,7 +4913,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-tmux"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "proptest",
  "thiserror 2.0.21",
@@ -4921,7 +4921,7 @@ dependencies = [
 
 [[package]]
 name = "rooster-vault"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "aes-gcm",
  "argon2",
