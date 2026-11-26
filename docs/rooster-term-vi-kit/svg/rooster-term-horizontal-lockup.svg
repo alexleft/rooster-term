@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#19202E"/>
+      <stop offset="100%" stop-color="#12161F"/>
+    </linearGradient>
+    <linearGradient id="sqBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222A3A"/>
+      <stop offset="100%" stop-color="#141924"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="24" fill="url(#cardBg)" stroke="#293244" stroke-width="2"/>
+  <g transform="translate(32, 20) scale(0.390625)">
+    <rect x="4" y="4" width="504" height="504" rx="112" fill="url(#sqBg)" stroke="#3D4963" stroke-width="6"/>
+    <!-- Tail -->
+    <polygon points="57,176 184,176 174,264 58,270 95,224" fill="#F8FAFC"/>
+    <polygon points="184,176 220,261 174,264" fill="#E8EEF5"/>
+    <polygon points="58,270 174,264 166,284 152,321" fill="#DCE4F0"/>
+    <polygon points="174,264 220,261 152,321" fill="#CBD5E1"/>
+    <path d="M108 204 L141 226 L108 248" fill="none" stroke="#141B29" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+    <rect x="144" y="246" width="34" height="7.5" rx="1" fill="#141B29"/>
+    <!-- Comb -->
+    <polygon points="264,163 238,110 282,131" fill="#FF6B35"/>
+    <polygon points="264,163 282,131 304,132" fill="#E04819"/>
+    <polygon points="282,131 284,71 304,132" fill="#FF8E2B"/>
+    <polygon points="284,71 318,120 304,132" fill="#E64A19"/>
+    <polygon points="318,120 350,68 352,134" fill="#FFD23F"/>
+    <polygon points="350,68 383,146 352,134" fill="#FF7A1A"/>
+    <polygon points="304,132 318,120 352,134 383,146" fill="#FF9F1C"/>
+    <!-- Feet -->
+    <polygon points="250,394 276,394 270,418 252,418" fill="#E59A00"/>
+    <polygon points="246,418 270,418 290,434 232,434" fill="#FBBF24"/>
+    <polygon points="292,394 318,394 314,418 294,418" fill="#F59E0B"/>
+    <polygon points="286,418 314,418 340,434 278,434" fill="#FFD147"/>
+    <polygon points="314,418 340,434 316,434" fill="#D97706"/>
+    <!-- Body & Head -->
+    <polygon points="264,163 304,132 332,158 295,180" fill="#8BE5FF"/>
+    <polygon points="304,132 383,146 332,158" fill="#38BDF8"/>
+    <polygon points="264,163 295,180 242,244" fill="#22BCEE"/>
+    <polygon points="295,180 332,158 383,146 390,210 338,274" fill="#54D0FF"/>
+    <polygon points="295,180 338,274 242,244" fill="#22BCEE"/>
+    <polygon points="242,244 256,244 162,356 152,321" fill="#0EA5E9"/>
+    <polygon points="338,274 390,210 400,320 334,270" fill="#0EA5E9"/>
+    <polygon points="334,270 338,274 314,344 286,343" fill="#0596D6"/>
+    <polygon points="338,274 400,320 314,344" fill="#0284C7"/>
+    <polygon points="314,344 400,320 330,394" fill="#0369A1"/>
+    <polygon points="286,343 314,344 330,394 225,394" fill="#0284C7"/>
+    <polygon points="162,356 286,343 225,394" fill="#035B96"/>
+    <!-- Wing -->
+    <polygon points="162,356 256,244 262,296" fill="#FF923E"/>
+    <polygon points="256,244 334,270 262,296" fill="#FF6B35"/>
+    <polygon points="162,356 262,296 286,343" fill="#E04819"/>
+    <polygon points="262,296 334,270 286,343" fill="#F45924"/>
+    <!-- Eye, Beak, Wattle -->
+    <circle cx="348" cy="184" r="15.5" fill="#141B29"/>
+    <circle cx="353" cy="179" r="5" fill="#F4F6F9"/>
+    <polygon points="389,170 434,193 389,193" fill="#FFD54F"/>
+    <polygon points="389,193 434,193 390,212" fill="#F59E0B"/>
+    <polygon points="390,212 409,244 390,256" fill="#FF5722"/>
+    <polygon points="390,212 428,248 409,244" fill="#FF8E2B"/>
+    <polygon points="409,244 428,248 418,278" fill="#FF6B35"/>
+    <polygon points="390,256 409,244 418,278" fill="#D84315"/>
+  </g>
+  <text x="272" y="126" font-family="Cascadia Mono, JetBrains Mono, Consolas, monospace" font-size="68" font-weight="700" fill="#F4F6F9">rooster-<tspan fill="#38BDF8">term</tspan></text>
+  <text x="275" y="170" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21" letter-spacing="2.2" fill="#94A3B8">FAST MEMORY-SAFE SSH &amp; TMUX TERMINAL</text>
+</svg>

@@ -1,0 +1,43 @@
+[package]
+name = "rooster-cli"
+description = "Command-line SSH client from the Rooster Term project: interactive shells, commands, port forwarding and jump hosts."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["ssh", "ssh-client", "cli", "port-forwarding"]
+categories = ["network-programming", "command-line-utilities"]
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+crossterm.workspace = true
+futures.workspace = true
+rooster-core.workspace = true
+rooster-protocols.workspace = true
+rooster-vault.workspace = true
+rpassword.workspace = true
+tokio.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+rooster-terminal.workspace = true
+
+[lints]
+workspace = true
+
+# `cargo binstall` downloads the release archives instead of compiling.
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/rooster-term-{ version }-linux-x86_64.tar.gz"
+bin-dir = "rooster-term-{ version }-linux-x86_64/{ bin }"
+pkg-fmt = "tgz"
+disabled-strategies = ["quick-install"]
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-url = "{ repo }/releases/download/v{ version }/rooster-term-{ version }-windows-x64-portable.zip"
+bin-dir = "{ bin }{ binary-ext }"
+pkg-fmt = "zip"

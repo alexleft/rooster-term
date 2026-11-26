@@ -1,0 +1,21 @@
+[package]
+name = "rooster-testkit"
+description = "Shared test fixtures: SSH test servers, keys and known_hosts helpers"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+hex.workspace = true
+futures.workspace = true
+russh.workspace = true
+russh-sftp.workspace = true
+tempfile.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

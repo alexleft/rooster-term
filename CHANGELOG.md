@@ -1,0 +1,27 @@
+> **Language:** English | [简体中文](CHANGELOG.zh-CN.md)
+
+# Changelog
+
+All notable changes to **Rooster Term** are documented in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and release versions strictly follow `major.minor.patch` ([Semantic Versioning](https://semver.org/)).
+
+## [0.7.0] - 2026-11-27
+
+The first **Rooster Term** (`rooster-term`) release iterated from [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh).
+
+### Added
+
+- **Native `tmux` Control Mode (`tmux -CC`):** Integrated `rooster-tmux` for attaching to remote `tmux` sessions with native GUI tabs, split panes, synchronized pane input, clean detach/reattach, and scrollback capture.
+- **End-to-End Encrypted Vault & Multi-Backend Sync:** Added `rooster-vault` (SM4-GCM + `Argon2id` master password + 24-word BIP-39 recovery mnemonic, deduplicated SSH key storage, and `local_secrets.enc`) and `rooster-sync` (asynchronous 3-way incremental sync across GitHub, S3-compatible storage, and WebDAV).
+- **Multi-Language UI (10 Locales):** Added localization support (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `de`, `fr`, `es`, `ru`, `pt-BR`) with automatic system-locale detection.
+- **Help → About Dialog:** Displays software name, `v0.7.0` version, and a clickable attribution link to [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh).
+- **Windows Resource Embedding:** Added `crates/rooster-term/build.rs` to embed the application icon and `0.7.0` version metadata into compiled Windows binaries and the `rooster-term-0.7.0-x64.msi` installer.
+- **Bilingual Documentation Standard:** Established `agent.md` / `agent.zh-CN.md` and synchronized English/Simplified Chinese documentation across the repository.
+
+### Changed
+
+- **Rebrand & Cleanup:** Renamed and unified the project as **Rooster Term** (`rooster-term` / `rooster-cli`), eliminated legacy `rooste-ssh` traces across code, assets, and test fixtures (`TEST_KEY_PASSPHRASE` regenerated as `"rooster"`), and pointed update checks and repository links to `https://github.com/alexleft/rooster-term`.
+- **Unified Visual Identity:** Designed the cartoon-geometric 3D-faceted colorful rooster mascot across the VI system board, vector SVGs, multi-size PNGs, `.ico`, and `icon-64.rgba`.
+- **Versioning Policy:** Bumped workspace version to `0.7.0` and standardized on `major.minor.patch` Semantic Versioning.
+
+[0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0

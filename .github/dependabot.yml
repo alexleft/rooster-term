@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      cargo:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories:
+      - /crates/rooster-testkit/docker/openssh
+      - /crates/rooster-testkit/docker/dropbear
+      - /crates/rooster-testkit/docker/legacy
+      - /crates/rooster-testkit/docker/telnet
+    schedule:
+      interval: weekly

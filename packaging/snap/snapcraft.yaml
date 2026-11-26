@@ -1,0 +1,51 @@
+# Snap built from the release binaries (see release.yml), like the Flatpak
+# bundle. Classic confinement: an SSH client needs ~/.ssh, the user's SSH
+# agent, the keyring, serial ports and any folder for SFTP transfers, which a
+# strictly confined snap can't reach. Classic snaps need approval from the
+# Snap Store before they can be published.
+name: rooster-term
+title: Rooster Term
+base: core24
+adopt-info: rooster-term
+license: MIT
+grade: stable
+confinement: classic
+icon: staging/icon-256.png
+website: https://github.com/alexleft/rooster-term
+issues: https://github.com/alexleft/rooster-term/issues
+source-code: https://github.com/alexleft/rooster-term
+
+platforms:
+  amd64:
+
+apps:
+  rooster-term:
+    command: bin/rooster-term
+    desktop: usr/share/applications/rooster-term.desktop
+    common-id: ee.prica.rooster-term
+  cli:
+    command: bin/rooster-cli
+
+parts:
+  rooster-term:
+    plugin: dump
+    source: staging
+    # Summary and description come from the AppStream file.
+    parse-info: [usr/share/metainfo/ee.prica.rooster-term.metainfo.xml]
+    override-build: |
+      install -Dm755 rooster-term "$CRAFT_PART_INSTALL/bin/rooster-term"
+      install -Dm755 rooster-cli "$CRAFT_PART_INSTALL/bin/rooster-cli"
+      install -Dm644 ee.prica.rooster-term.metainfo.xml \
+        "$CRAFT_PART_INSTALL/usr/share/metainfo/ee.prica.rooster-term.metainfo.xml"
+      install -Dm644 THIRD-PARTY-LICENSES.html \
+        "$CRAFT_PART_INSTALL/usr/share/doc/rooster-term/THIRD-PARTY-LICENSES.html"
+      mkdir -p "$CRAFT_PART_INSTALL/usr/share/applications"
+      sed -e 's|^Exec=.*|Exec=rooster-term|' -e 's|^Icon=.*|Icon=${SNAP}/meta/gui/icon.png|' \
+        ee.prica.rooster-term.desktop > "$CRAFT_PART_INSTALL/usr/share/applications/rooster-term.desktop"
+      craftctl set version="$(cat VERSION)"
+
+lint:
+  ignore:
+    # The binaries use the host's system libraries, as the .deb does.
+    - classic
+    - library

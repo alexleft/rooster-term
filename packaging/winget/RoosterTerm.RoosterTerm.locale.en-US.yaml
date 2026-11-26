@@ -1,0 +1,18 @@
+PackageIdentifier: RoosterTerm.RoosterTerm
+PackageVersion: "{{VERSION}}"
+PackageLocale: en-US
+Publisher: Alex
+PublisherUrl: https://github.com/alexleft
+PackageName: Rooster Term
+PackageUrl: https://github.com/alexleft/rooster-term
+License: MIT
+LicenseUrl: https://github.com/alexleft/rooster-term/blob/main/LICENSE
+ShortDescription: SSH, telnet and serial terminal with tabs, SFTP and port forwarding.
+Tags:
+  - ssh
+  - sftp
+  - telnet
+  - serial
+  - terminal
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+crates/rooster-testkit/keys/** text eol=lf
+crates/rooster-testkit/docker/authorized_keys text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.rgba binary
+*.msi binary

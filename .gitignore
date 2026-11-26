@@ -1,0 +1,15 @@
+/target
+junit.xml
+lcov.info
+*.bak
+*.pdb
+*.msi
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+portable
+rooster-term.toml
+local.toml
+local_secrets.enc
+/vault/

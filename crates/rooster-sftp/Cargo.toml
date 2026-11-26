@@ -1,0 +1,26 @@
+[package]
+name = "rooster-sftp"
+description = "Internal crate of Rooster Term: SFTP listing and transfers. Not a stable API."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+homepage.workspace = true
+readme = "../../README.md"
+keywords = ["ssh", "sftp"]
+categories = ["network-programming"]
+
+[dependencies]
+rooster-protocols.workspace = true
+russh-sftp.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+rooster-testkit.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

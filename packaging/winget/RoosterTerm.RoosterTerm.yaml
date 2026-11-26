@@ -1,0 +1,6 @@
+# winget version manifest; release.yml fills in the placeholders.
+PackageIdentifier: RoosterTerm.RoosterTerm
+PackageVersion: "{{VERSION}}"
+DefaultLocale: en-US
+ManifestType: version
+ManifestVersion: 1.6.0

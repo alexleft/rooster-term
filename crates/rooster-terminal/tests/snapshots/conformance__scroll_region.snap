@@ -1,0 +1,8 @@
+---
+source: crates/rooster-terminal/tests/conformance.rs
+expression: "screen(8, 4, input)"
+---
+top
+X
+ Y
+bottom
