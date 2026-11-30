@@ -86,7 +86,7 @@ header-image = "../../packaging/windows/nsis-header.bmp"
 sidebar-image = "../../packaging/windows/nsis-sidebar.bmp"
 installer-icon = "../../packaging/icons/rooster.ico"
 display-language-selector = true
-languages = ["English", "SimpChinese", "TradChinese", "Japanese", "Korean", "French", "Spanish", "PortugueseBR"]
+languages = ["English", "SimpChinese", "TradChinese", "Japanese", "Korean", "German", "French", "Spanish", "Russian", "PortugueseBR"]
 
 # RPM (cargo generate-rpm -p crates/rooster-term).
 [package.metadata.generate-rpm]

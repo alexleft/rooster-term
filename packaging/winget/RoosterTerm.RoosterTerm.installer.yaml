@@ -1,11 +1,11 @@
 PackageIdentifier: RoosterTerm.RoosterTerm
 PackageVersion: "{{VERSION}}"
-InstallerType: wix
+InstallerType: nullsoft
 Scope: machine
 UpgradeBehavior: install
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/alexleft/rooster-term/releases/download/v{{VERSION}}/rooster-term-{{VERSION}}-x64.msi
-    InstallerSha256: "{{MSI_SHA256}}"
+    InstallerUrl: https://github.com/alexleft/rooster-term/releases/download/v{{VERSION}}/rooster-term-{{VERSION}}-windows-x64-setup.exe
+    InstallerSha256: "{{INSTALLER_SHA256}}"
 ManifestType: installer
 ManifestVersion: 1.6.0

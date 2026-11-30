@@ -40,14 +40,30 @@ jobs:
           path: target/notices/THIRD-PARTY-LICENSES.html
 
   linux:
-    name: Linux packages
+    name: Linux packages (${{ matrix.arch }})
     needs: notices
     # The oldest supported runner, so the binaries run on older distributions.
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            arch: x64
+            deb_arch: amd64
+            rpm_arch: x86_64
+          - target: aarch64-unknown-linux-gnu
+            arch: arm64
+            deb_arch: arm64
+            rpm_arch: aarch64
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
       # The cache can restore output from an earlier run; start clean.
       - name: Remove old packages
         run: rm -rf target/packages target/rooster-term-*
@@ -58,28 +74,55 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-packager,cargo-generate-rpm
+      - name: Install ARM64 cross-compiler
+        if: matrix.arch == 'arm64'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+          echo "CC_aarch64_unknown_linux_gnu=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+          echo "CXX_aarch64_unknown_linux_gnu=aarch64-linux-gnu-g++" >> "$GITHUB_ENV"
+          echo "AR_aarch64_unknown_linux_gnu=aarch64-linux-gnu-ar" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_ALLOW_CROSS=1" >> "$GITHUB_ENV"
       - name: Version
         id: version
         run: echo "version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="rooster-term") | .version')" >> "$GITHUB_OUTPUT"
-      - run: cargo build --release -p rooster-term -p rooster-cli
-      - run: cargo packager --release -p rooster-term --formats deb,appimage
-      - run: cargo generate-rpm -p crates/rooster-term -o target/packages/
+      - run: cargo build --release -p rooster-term -p rooster-cli --target ${{ matrix.target }}
+      # cargo-packager and cargo-generate-rpm read binaries from target/release.
+      - name: Stage binaries
+        run: |
+          mkdir -p target/release
+          cp "target/${{ matrix.target }}/release/rooster-term" "target/${{ matrix.target }}/release/rooster-cli" target/release/
+          file target/release/rooster-term target/release/rooster-cli
+      - name: Package deb and AppImage (x64)
+        if: matrix.arch == 'x64'
+        run: cargo packager --release -p rooster-term --formats deb,appimage --target ${{ matrix.target }}
+      - name: Package deb (arm64)
+        if: matrix.arch == 'arm64'
+        run: cargo packager --release -p rooster-term --formats deb --target ${{ matrix.target }}
+      - run: cargo generate-rpm -p crates/rooster-term --arch ${{ matrix.rpm_arch }} -o target/packages/
       - name: Consistent file names
         run: |
           v=${{ steps.version.outputs.version }}
+          arch=${{ matrix.arch }}
           cd target/packages
-          mv rooster-term_${v}_amd64.deb rooster-term-${v}-amd64.deb
-          mv rooster-term_${v}_x86_64.AppImage rooster-term-${v}-x86_64.AppImage
+          mv "rooster-term_${v}_${{ matrix.deb_arch }}.deb" "rooster-term-${v}-linux-${arch}.deb"
+          rpm_file=$(ls *.rpm | head -1)
+          mv "$rpm_file" "rooster-term-${v}-linux-${arch}.rpm"
+          if [ -f "rooster-term_${v}_x86_64.AppImage" ]; then
+            mv "rooster-term_${v}_x86_64.AppImage" "rooster-term-${v}-linux-${arch}.AppImage"
+          fi
           ls -la
       - name: Tarball
         run: |
-          name=rooster-term-${{ steps.version.outputs.version }}-linux-x86_64
+          name=rooster-term-${{ steps.version.outputs.version }}-linux-${{ matrix.arch }}
           mkdir -p "target/$name"
-          cp target/release/rooster-term target/release/rooster-cli LICENSE target/notices/THIRD-PARTY-LICENSES.html \
+          cp target/release/rooster-term target/release/rooster-cli LICENSE NOTICE target/notices/THIRD-PARTY-LICENSES.html \
              packaging/linux/ee.prica.rooster-term.desktop packaging/icons/icon-256.png "target/$name/"
           tar -C target -czf "target/packages/$name.tar.gz" "$name"
           ls -la target/packages
       - name: Smoke test the installed .deb
+        if: matrix.arch == 'x64'
         run: |
           sudo apt-get install -y ./target/packages/*.deb
           rooster-term --version
@@ -93,20 +136,29 @@ jobs:
           echo "$out"
           test "$out" = "smoke-ok"
       - name: Smoke test the AppImage and RPM
+        if: matrix.arch == 'x64'
         run: |
           chmod +x target/packages/*.AppImage
           target/packages/*.AppImage --appimage-extract-and-run --version
           sudo apt-get install -y rpm
           rpm -qpl target/packages/*.rpm | tee /dev/stderr | grep -q /usr/bin/rooster-cli
+      - name: Verify arm64 packages
+        if: matrix.arch == 'arm64'
+        run: |
+          file target/release/rooster-term | grep -q "ARM aarch64"
+          dpkg -c target/packages/*.deb | tee /dev/stderr | grep -q /usr/bin/rooster-cli
+          sudo apt-get install -y rpm
+          rpm -qpl target/packages/*.rpm | tee /dev/stderr | grep -q /usr/bin/rooster-cli
       - uses: actions/upload-artifact@v7
         with:
-          name: linux-packages
+          name: linux-packages-${{ matrix.arch }}
           path: |
             target/packages/*.deb
             target/packages/*.rpm
             target/packages/*.AppImage
             target/packages/*.tar.gz
       - uses: actions/upload-artifact@v7
+        if: matrix.arch == 'x64'
         with:
           name: linux-binaries
           path: |
@@ -183,9 +235,17 @@ jobs:
           path: target/packages/*.dmg
 
   windows:
-    name: Windows installer and portable zip
+    name: Windows multi-language installer and portable zip (${{ matrix.arch }})
     needs: notices
     runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            arch: x64
+          - target: aarch64-pc-windows-msvc
+            arch: arm64
     env:
       HAS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE != '' }}
       ROOSTER_TEST_SSH_USER: rooster
@@ -194,7 +254,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
       - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
       # The cache can restore output from an earlier run; start clean.
       - name: Remove old packages
         shell: bash
@@ -210,7 +274,13 @@ jobs:
         id: version
         shell: bash
         run: echo "version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="rooster-term") | .version')" >> "$GITHUB_OUTPUT"
-      - run: cargo build --release -p rooster-term -p rooster-cli
+      - run: cargo build --release -p rooster-term -p rooster-cli --target ${{ matrix.target }}
+      # cargo-packager reads the binaries from target/release.
+      - name: Stage binaries
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force target\release | Out-Null
+          Copy-Item -Force "target\${{ matrix.target }}\release\rooster-term.exe", "target\${{ matrix.target }}\release\rooster-cli.exe" target\release\
       # Windows without the Visual C++ Redistributable has no VCRUNTIME140.dll;
       # .cargo/config.toml links the C runtime in instead.
       - name: Check the executables don't need the Visual C++ runtime
@@ -231,21 +301,13 @@ jobs:
           [IO.File]::WriteAllBytes("$env:RUNNER_TEMP\cert.pfx", [Convert]::FromBase64String($env:WINDOWS_CERTIFICATE))
           $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1
           & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:WINDOWS_CERTIFICATE_PASSWORD /fd sha256 /tr http://timestamp.digicert.com /td sha256 target\release\rooster-term.exe target\release\rooster-cli.exe
-      - run: cargo packager --release -p rooster-term --formats wix
+      # Single NSIS installer bundles all 10 languages in one package (no per-language MSIs).
+      - run: cargo packager --release -p rooster-term --formats nsis --target ${{ matrix.target }}
       - name: Consistent file name
         shell: pwsh
         run: |
-          $msi = Get-ChildItem target\packages\*.msi | Select-Object -First 1
-          Rename-Item $msi.FullName "rooster-term-${{ steps.version.outputs.version }}-x64.msi"
-      # New versions must keep the first releases' upgrade code to upgrade
-      # existing installs (see packaging/windows/main.wxs).
-      - name: Check the upgrade code
-        shell: pwsh
-        run: |
-          $msi = Get-ChildItem target\packages\*.msi | Select-Object -First 1
-          if (-not (Select-String -Path $msi.FullName -Pattern '47B656CC-8CE9-57F4-AADC-857E1148F647' -SimpleMatch -Quiet)) {
-            Write-Error "The MSI's upgrade code changed"; exit 1
-          }
+          $setup = Get-ChildItem target\packages\*-setup.exe | Select-Object -First 1
+          Move-Item -Force $setup.FullName "target\packages\rooster-term-${{ steps.version.outputs.version }}-windows-${{ matrix.arch }}-setup.exe"
       - name: Sign installer
         if: env.HAS_CERTIFICATE == 'true'
         env:
@@ -254,25 +316,29 @@ jobs:
         shell: pwsh
         run: |
           $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Select-Object -Last 1
-          & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:WINDOWS_CERTIFICATE_PASSWORD /fd sha256 /tr http://timestamp.digicert.com /td sha256 (Get-ChildItem target\packages\*.msi).FullName
+          & $signtool sign /f "$env:RUNNER_TEMP\cert.pfx" /p $env:WINDOWS_CERTIFICATE_PASSWORD /fd sha256 /tr http://timestamp.digicert.com /td sha256 (Get-ChildItem target\packages\*-setup.exe).FullName
       - name: Portable zip
         shell: pwsh
         run: |
-          $name = "rooster-term-${{ steps.version.outputs.version }}-windows-x64-portable"
+          $name = "rooster-term-${{ steps.version.outputs.version }}-windows-${{ matrix.arch }}-portable"
           New-Item -ItemType Directory "target\$name" | Out-Null
-          Copy-Item target\release\rooster-term.exe, target\release\rooster-cli.exe, LICENSE, target\notices\THIRD-PARTY-LICENSES.html "target\$name"
+          Copy-Item target\release\rooster-term.exe, target\release\rooster-cli.exe, LICENSE, NOTICE, target\notices\THIRD-PARTY-LICENSES.html "target\$name"
           # An empty `portable` file keeps settings next to the executable.
           New-Item -ItemType File "target\$name\portable" | Out-Null
           Compress-Archive -Path "target\$name\*" -DestinationPath "target\packages\$name.zip"
           Get-ChildItem target\packages
-      - name: Smoke test the installed MSI
+      - name: Smoke test the installed multi-language NSIS setup
+        if: matrix.arch == 'x64'
         shell: pwsh
         run: |
-          $msi = (Get-ChildItem target\packages\*.msi).FullName
-          $p = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /l*v `"$env:RUNNER_TEMP\msi.log`"" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\msi.log" -Tail 50; exit $p.ExitCode }
-          $cli = Get-ChildItem "$env:ProgramFiles\Rooster Term" -Recurse -Filter rooster-cli.exe | Select-Object -First 1
-          if (-not $cli) { Get-ChildItem "$env:ProgramFiles" -Recurse -Filter rooster*.exe -ErrorAction SilentlyContinue; exit 1 }
+          $setup = (Get-ChildItem target\packages\*-setup.exe).FullName
+          $p = Start-Process $setup -ArgumentList "/S" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+          $cli = @("$env:ProgramFiles\Rooster Term", "$env:LOCALAPPDATA\Rooster Term", "${env:ProgramFiles(x86)}\Rooster Term") |
+            Where-Object { Test-Path $_ } |
+            ForEach-Object { Get-ChildItem $_ -Recurse -Filter rooster-cli.exe -ErrorAction SilentlyContinue } |
+            Select-Object -First 1
+          if (-not $cli) { Write-Error "rooster-cli.exe not found after NSIS silent install"; exit 1 }
           & $cli.FullName --version
           # Log in to the Windows OpenSSH Server with the installed client.
           if (-not (Get-Service sshd -ErrorAction SilentlyContinue)) {
@@ -298,29 +364,32 @@ jobs:
           }
           exit 1
       - name: Smoke test the portable zip
+        if: matrix.arch == 'x64'
         shell: pwsh
         run: |
           Expand-Archive (Get-ChildItem target\packages\*.zip).FullName "$env:RUNNER_TEMP\portable"
           & "$env:RUNNER_TEMP\portable\rooster-cli.exe" --version
           & "$env:RUNNER_TEMP\portable\rooster-term.exe" --version
       - name: winget manifests
+        if: matrix.arch == 'x64'
         shell: pwsh
         run: |
           $version = "${{ steps.version.outputs.version }}"
-          $sha = (Get-FileHash (Get-ChildItem target\packages\*.msi).FullName -Algorithm SHA256).Hash
+          $sha = (Get-FileHash (Get-ChildItem target\packages\*-setup.exe).FullName -Algorithm SHA256).Hash
           New-Item -ItemType Directory target\winget | Out-Null
           foreach ($file in Get-ChildItem packaging\winget\*.yaml) {
-            (Get-Content $file.FullName -Raw).Replace("{{VERSION}}", $version).Replace("{{MSI_SHA256}}", $sha) |
+            (Get-Content $file.FullName -Raw).Replace("{{VERSION}}", $version).Replace("{{INSTALLER_SHA256}}", $sha) |
               Set-Content -NoNewline "target\winget\$($file.Name)"
           }
           Get-Content target\winget\*.installer.yaml
       - uses: actions/upload-artifact@v7
         with:
-          name: windows-packages
+          name: windows-packages-${{ matrix.arch }}
           path: |
-            target/packages/*.msi
+            target/packages/*.exe
             target/packages/*.zip
       - uses: actions/upload-artifact@v7
+        if: matrix.arch == 'x64'
         with:
           name: winget-manifests
           path: target/winget/*.yaml
@@ -424,7 +493,7 @@ jobs:
         run: |
           mkdir release
           find artifacts \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' -o -name '*.tar.gz' \
-            -o -name '*.msi' -o -name '*.zip' -o -name '*.dmg' -o -name '*.flatpak' -o -name 'THIRD-PARTY-LICENSES.html' \) \
+            -o -name '*.exe' -o -name '*.zip' -o -name '*.dmg' -o -name '*.flatpak' -o -name 'THIRD-PARTY-LICENSES.html' \) \
             -exec cp {} release/ \;
           (cd release && sha256sum * > SHA256SUMS)
           cat release/SHA256SUMS

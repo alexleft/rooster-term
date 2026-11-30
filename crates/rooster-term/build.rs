@@ -107,9 +107,9 @@ fn find_rc_exe() -> Option<PathBuf> {
         }
     }
 
-    let arch_dir = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
-        Ok("x86") => "x86",
-        Ok("aarch64") => "arm64",
+    let arch_dir = match std::env::consts::ARCH {
+        "x86" => "x86",
+        "aarch64" => "arm64",
         _ => "x64",
     };
 
