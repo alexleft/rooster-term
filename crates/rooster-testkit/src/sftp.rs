@@ -8,7 +8,8 @@ use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Component, Path, PathBuf};
 
 use russh_sftp::protocol::{
-    Attrs, Data, File, FileAttributes, Handle, Name, OpenFlags, Status, StatusCode, Version,
+    Attrs, Data, File, FileAttributes, Handle, Name, OpenFlags, SftpHandle, Status, StatusCode,
+    Version,
 };
 
 enum Open {
@@ -18,7 +19,7 @@ enum Open {
 
 pub(crate) struct DirSftp {
     root: PathBuf,
-    handles: HashMap<String, Open>,
+    handles: HashMap<SftpHandle, Open>,
     next: u64,
 }
 
@@ -78,9 +79,9 @@ impl DirSftp {
         local
     }
 
-    fn insert(&mut self, open: Open) -> String {
+    fn insert(&mut self, open: Open) -> SftpHandle {
         self.next += 1;
-        let handle = self.next.to_string();
+        let handle = SftpHandle::from(self.next.to_string());
         self.handles.insert(handle.clone(), open);
         handle
     }
@@ -125,7 +126,7 @@ impl russh_sftp::server::Handler for DirSftp {
         Ok(Handle { id, handle })
     }
 
-    async fn readdir(&mut self, id: u32, handle: String) -> Result<Name, Self::Error> {
+    async fn readdir(&mut self, id: u32, handle: SftpHandle) -> Result<Name, Self::Error> {
         match self.handles.get_mut(&handle) {
             Some(Open::Dir { entries, sent }) if !*sent => {
                 *sent = true;
@@ -161,7 +162,7 @@ impl russh_sftp::server::Handler for DirSftp {
     async fn read(
         &mut self,
         id: u32,
-        handle: String,
+        handle: SftpHandle,
         offset: u64,
         len: u32,
     ) -> Result<Data, Self::Error> {
@@ -181,7 +182,7 @@ impl russh_sftp::server::Handler for DirSftp {
     async fn write(
         &mut self,
         id: u32,
-        handle: String,
+        handle: SftpHandle,
         offset: u64,
         data: Vec<u8>,
     ) -> Result<Status, Self::Error> {
@@ -193,12 +194,12 @@ impl russh_sftp::server::Handler for DirSftp {
         Ok(ok(id))
     }
 
-    async fn close(&mut self, id: u32, handle: String) -> Result<Status, Self::Error> {
+    async fn close(&mut self, id: u32, handle: SftpHandle) -> Result<Status, Self::Error> {
         self.handles.remove(&handle);
         Ok(ok(id))
     }
 
-    async fn fstat(&mut self, id: u32, handle: String) -> Result<Attrs, Self::Error> {
+    async fn fstat(&mut self, id: u32, handle: SftpHandle) -> Result<Attrs, Self::Error> {
         let Some(Open::File(file)) = self.handles.get(&handle) else {
             return Err(StatusCode::Failure);
         };
