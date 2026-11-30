@@ -146,7 +146,7 @@ jobs:
         if: matrix.arch == 'arm64'
         run: |
           file target/release/rooster-term | grep -q "ARM aarch64"
-          dpkg -c target/packages/*.deb | tee /dev/stderr | grep -q /usr/bin/rooster-cli
+          dpkg -c target/packages/*.deb | tee /dev/stderr | grep -q usr/bin/rooster-cli
           sudo apt-get install -y rpm
           rpm -qpl target/packages/*.rpm | tee /dev/stderr | grep -q /usr/bin/rooster-cli
       - uses: actions/upload-artifact@v7
@@ -331,6 +331,10 @@ jobs:
         if: matrix.arch == 'x64'
         shell: pwsh
         run: |
+          # Pre-seed the language selection so MUI_LANGDLL_DISPLAY doesn't block headless /S install.
+          $regPath = "HKCU:\Software\Zhuhai Kapros Trading Co.,Ltd.\Rooster Term"
+          New-Item -Path $regPath -Force | Out-Null
+          New-ItemProperty -Path $regPath -Name "Installer Language" -Value "1033" -PropertyType String -Force | Out-Null
           $setup = (Get-ChildItem target\packages\*-setup.exe).FullName
           $p = Start-Process $setup -ArgumentList "/S" -Wait -PassThru
           if ($p.ExitCode -ne 0) { exit $p.ExitCode }
