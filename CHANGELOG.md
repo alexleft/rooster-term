@@ -5,6 +5,18 @@
 All notable changes to **Rooster Term** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and release versions strictly follow `major.minor.patch` ([Semantic Versioning](https://semver.org/)).
 
+## [0.7.2] - 2026-12-01
+
+### Added
+
+- **About Dialog Copyright & License Link:** Added `Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.` and a clickable link to the **Rooster Term Source-Available Non-Commercial License 1.0** in `Help → About Rooster Term`.
+- **License & Notice Files:** Added Simplified Chinese reference translation (`LICENSE.zh-CN.md`) and `NOTICE` preserving upstream `rooste-ssh` MIT copyright and license text.
+
+### Changed
+
+- **Licensing & Attribution:** Switched project licensing from MIT to **Rooster Term Source-Available Non-Commercial License 1.0** (`Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.`) across `LICENSE`, Cargo manifests, Windows `LICENSE.rtf` / executable version metadata, Linux/Snap/Winget packaging, and bilingual documentation.
+- **Dependencies & Security:** Upgraded `russh-sftp` to `4.0.0` (adapted `rooster-testkit` `SftpHandle`), `curve25519-dalek` to `5.1.0` (`RUSTSEC-2026-0620`), and `sha2` to `0.11.3`.
+
 ## [0.7.1] - 2026-11-27
 
 ### Added
@@ -34,5 +46,6 @@ The first **Rooster Term** (`rooster-term`) release iterated from [rooste-ssh](h
 - **Unified Visual Identity:** Designed the cartoon-geometric 3D-faceted colorful rooster mascot across the VI system board, vector SVGs, multi-size PNGs, `.ico`, and `icon-64.rgba`.
 - **Versioning Policy:** Bumped workspace version to `0.7.0` and standardized on `major.minor.patch` Semantic Versioning.
 
+[0.7.2]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.2
 [0.7.1]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.1
 [0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0

@@ -4,6 +4,18 @@
 
 本文件记录 **Rooster Term** 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号自 `v0.7.0` 起严格遵循 `major.minor.patch`（[语义化版本规范](https://semver.org/lang/zh-CN/)）。
 
+## [0.7.2] - 2026-12-01
+
+### 新增
+
+- **About 对话框版权与许可链接：** 在 `Help → About Rooster Term` 中新增 `Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.` 版权声明及 **Rooster Term Source-Available Non-Commercial License 1.0** 可点击超链接。
+- **双语协议与声明文件：** 新增简体中文参考译文 [LICENSE.zh-CN.md](LICENSE.zh-CN.md) 与 [NOTICE](NOTICE)，完整保留上游 `rooste-ssh` 的 MIT 版权及许可文本。
+
+### 变更
+
+- **许可协议与版权信息：** 将项目授权从 MIT 变更为 **Rooster Term Source-Available Non-Commercial License 1.0**（版权方：`Zhuhai Kapros Trading Co.,Ltd.`），同步更新 `LICENSE`、Cargo 清单、Windows `LICENSE.rtf` 与可执行文件版本资源、Linux/Snap/Winget 打包配置及中英文双语文档。
+- **依赖与安全更新：** 升级 `russh-sftp` 至 `4.0.0`（同步适配 `rooster-testkit` `SftpHandle`）、升级 `curve25519-dalek` 至 `5.1.0`（修复 `RUSTSEC-2026-0620`），并升级 `sha2` 至 `0.11.3`。
+
 ## [0.7.1] - 2026-11-27
 
 ### 新增
@@ -33,5 +45,6 @@
 - **统一视觉识别系统：** 将 VI 规范展示板、矢量 SVG、全尺寸透明 PNG、`.ico` 与 `icon-64.rgba` 统一为卡通几何多面体“五彩大公鸡”形象。
 - **版本管理规范：** 工作区版本号升级至 `0.7.0`，正式执行 `major.minor.patch` 语义化版本管理。
 
+[0.7.2]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.2
 [0.7.1]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.1
 [0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0

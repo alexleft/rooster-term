@@ -860,6 +860,15 @@ pub fn about(ctx: &egui::Context) -> Decision<()> {
             ui.label(tr(
                 "A fast, memory-safe SSH, telnet and serial terminal written in Rust.",
             ));
+            ui.add_space(8.0);
+            ui.label(
+                egui::RichText::new("Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.").small(),
+            );
+            ui.add(egui::Hyperlink::from_label_and_url(
+                egui::RichText::new("Rooster Term Source-Available Non-Commercial License 1.0")
+                    .small(),
+                "https://github.com/alexleft/rooster-term/blob/main/LICENSE",
+            ));
             ui.add_space(12.0);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = 0.0;

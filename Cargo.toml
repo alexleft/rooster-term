@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/*"]
 
 [workspace.package]
-version = "0.7.1"
+version = "0.7.2"
 edition = "2024"
 rust-version = "1.95"
 license-file = "LICENSE"
@@ -15,14 +15,14 @@ authors = ["Alex <alex@kapros.cn>"]
 [workspace.dependencies]
 # The internal crates are published to crates.io together with the app; keep
 # these versions equal to the workspace version above.
-rooster-core = { path = "crates/rooster-core", version = "=0.7.1" }
-rooster-protocols = { path = "crates/rooster-protocols", version = "=0.7.1" }
-rooster-terminal = { path = "crates/rooster-terminal", version = "=0.7.1" }
-rooster-tmux = { path = "crates/rooster-tmux", version = "=0.7.1" }
-rooster-keys = { path = "crates/rooster-keys", version = "=0.7.1" }
-rooster-sftp = { path = "crates/rooster-sftp", version = "=0.7.1" }
-rooster-vault = { path = "crates/rooster-vault", version = "=0.7.1" }
-rooster-sync = { path = "crates/rooster-sync", version = "=0.7.1" }
+rooster-core = { path = "crates/rooster-core", version = "=0.7.2" }
+rooster-protocols = { path = "crates/rooster-protocols", version = "=0.7.2" }
+rooster-terminal = { path = "crates/rooster-terminal", version = "=0.7.2" }
+rooster-tmux = { path = "crates/rooster-tmux", version = "=0.7.2" }
+rooster-keys = { path = "crates/rooster-keys", version = "=0.7.2" }
+rooster-sftp = { path = "crates/rooster-sftp", version = "=0.7.2" }
+rooster-vault = { path = "crates/rooster-vault", version = "=0.7.2" }
+rooster-sync = { path = "crates/rooster-sync", version = "=0.7.2" }
 # Test fixtures only; not published.
 rooster-testkit = { path = "crates/rooster-testkit" }
 

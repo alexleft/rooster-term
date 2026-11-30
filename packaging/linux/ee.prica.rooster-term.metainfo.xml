@@ -25,6 +25,7 @@
     <binary>rooster-cli</binary>
   </provides>
   <releases>
+    <release version="0.7.2" date="2026-12-01"/>
     <release version="0.7.1" date="2026-11-27"/>
     <release version="0.7.0" date="2026-11-27"/>
     <release version="0.5.1" date="2026-11-05"/>

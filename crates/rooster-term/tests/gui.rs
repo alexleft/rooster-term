@@ -2141,6 +2141,8 @@ fn about_dialog_shows_version_and_origin() {
     harness.get_by_label("About Rooster Term");
     assert!(harness.get_all_by_label("Rooster Term").count() >= 1);
     harness.get_by_label(&format!("Version v{}", env!("CARGO_PKG_VERSION")));
+    harness.get_by_label("Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.");
+    harness.get_by_label("Rooster Term Source-Available Non-Commercial License 1.0");
     harness.get_by_label("Developed based on ");
     harness.get_by_label("rooste-ssh");
     harness.get_by_label("Close").click();
