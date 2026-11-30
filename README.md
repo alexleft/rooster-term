@@ -166,6 +166,11 @@ Please report security vulnerabilities privately as described in [SECURITY.md](S
 
 ## Acknowledgments & License
 
-Rooster Term is developed based on [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh).
+Rooster Term is developed based on [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh). The original MIT copyright notice (`Copyright (c) 2026 Martin Vooremäe`) and license text are preserved in [NOTICE](NOTICE).
 
-Licensed under the [MIT License](LICENSE).
+Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.
+
+Rooster Term is licensed under the **[Rooster Term Source-Available Non-Commercial License 1.0](LICENSE)** ([简体中文参考译文](LICENSE.zh-CN.md)):
+- **Free for non-commercial use** by individuals, teachers and students of public educational institutions (for teaching, learning, and academic research), and registered non-profit/charitable organizations.
+- **Source code study & personal builds:** Individuals may study, modify, and build from the source code **strictly for their own personal non-commercial use only**; redistribution, republication, or sale of original or modified versions is prohibited without prior written authorization.
+- **Commercial & institutional use:** Any commercial use by individuals, and any use by enterprises, government agencies, or other non-exempt organizations requires prior written authorization from Zhuhai Kapros Trading Co.,Ltd. (`alex@kapros.cn`).

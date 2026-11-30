@@ -1,11 +1,11 @@
 PackageIdentifier: RoosterTerm.RoosterTerm
 PackageVersion: "{{VERSION}}"
 PackageLocale: en-US
-Publisher: Alex
+Publisher: Zhuhai Kapros Trading Co.,Ltd.
 PublisherUrl: https://github.com/alexleft
 PackageName: Rooster Term
 PackageUrl: https://github.com/alexleft/rooster-term
-License: MIT
+License: Rooster Term Source-Available Non-Commercial License 1.0
 LicenseUrl: https://github.com/alexleft/rooster-term/blob/main/LICENSE
 ShortDescription: SSH, telnet and serial terminal with tabs, SFTP and port forwarding.
 Tags:

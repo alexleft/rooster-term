@@ -4,7 +4,8 @@ description = "A fast, memory-safe SSH client for Linux, Windows and macOS: tabs
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+license-file.workspace = true
+publish.workspace = true
 repository.workspace = true
 authors.workspace = true
 homepage.workspace = true
@@ -55,19 +56,19 @@ workspace = true
 [package.metadata.packager]
 product-name = "Rooster Term"
 identifier = "ee.prica.rooster-term"
-publisher = "Alex"
+publisher = "Zhuhai Kapros Trading Co.,Ltd."
 description = "SSH, telnet and serial terminal with tabs, SFTP and port forwarding"
 long-description = "A memory-safe SSH client with saved sessions, tabs and split panes, an SFTP file panel, port forwarding, jump hosts, a key generator and a built-in SSH agent. Telnet, raw TCP and serial connections are supported too."
 homepage = "https://github.com/alexleft/rooster-term"
 authors = ["Alex <alex@kapros.cn>"]
 license-file = "../../LICENSE"
-copyright = "Copyright (c) 2026 Alex"
+copyright = "Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd."
 category = "DeveloperTool"
 icons = ["../../packaging/icons/icon-32.png", "../../packaging/icons/icon-128.png", "../../packaging/icons/icon-256.png", "../../packaging/icons/rooster.ico"]
 binaries-dir = "../../target/release"
 out-dir = "../../target/packages"
 binaries = [{ path = "rooster-term", main = true }, { path = "rooster-cli" }]
-resources = ["../../LICENSE", "../../target/notices/THIRD-PARTY-LICENSES.html"]
+resources = ["../../LICENSE", "../../NOTICE", "../../target/notices/THIRD-PARTY-LICENSES.html"]
 
 # The MSI keeps the upgrade code of the first releases, whose binary was
 # "rooster", so new versions upgrade old installs (see the template).
@@ -91,7 +92,7 @@ languages = ["English", "SimpChinese", "TradChinese", "Japanese", "Korean", "Fre
 [package.metadata.generate-rpm]
 name = "rooster-term"
 summary = "SSH, telnet and serial terminal with tabs, SFTP and port forwarding"
-license = "MIT"
+license = "Proprietary"
 assets = [
     { source = "target/release/rooster-term", dest = "/usr/bin/rooster-term", mode = "755" },
     { source = "target/release/rooster-cli", dest = "/usr/bin/rooster-cli", mode = "755" },
@@ -99,6 +100,7 @@ assets = [
     { source = "packaging/linux/ee.prica.rooster-term.metainfo.xml", dest = "/usr/share/metainfo/ee.prica.rooster-term.metainfo.xml", mode = "644" },
     { source = "packaging/icons/icon-256.png", dest = "/usr/share/icons/hicolor/256x256/apps/ee.prica.rooster-term.png", mode = "644" },
     { source = "LICENSE", dest = "/usr/share/licenses/rooster-term/LICENSE", mode = "644" },
+    { source = "NOTICE", dest = "/usr/share/licenses/rooster-term/NOTICE", mode = "644" },
     { source = "target/notices/THIRD-PARTY-LICENSES.html", dest = "/usr/share/doc/rooster-term/THIRD-PARTY-LICENSES.html", mode = "644" },
 ]
 

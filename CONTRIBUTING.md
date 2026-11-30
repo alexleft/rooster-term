@@ -75,4 +75,4 @@ For bilingual documentation rules and engineering conventions, see [agent.md](ag
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [MIT License](LICENSE).
+By contributing, you agree that your contributions are licensed under the [Rooster Term Source-Available Non-Commercial License 1.0](LICENSE) (Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.).

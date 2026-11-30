@@ -67,6 +67,6 @@ cargo deny check
 
 架构设计、技术选型与规划请参阅 [docs/ROADMAP.zh-CN.md](docs/ROADMAP.zh-CN.md)，双语文档规范与工程约定请参阅 [agent.zh-CN.md](agent.zh-CN.md)。
 
-## 开源许可
+## 许可协议
 
-提交贡献即表示您同意您的代码采用 [MIT License](LICENSE) 授权。
+提交贡献即表示您同意您的代码采用 [Rooster Term 源码可用非商用许可协议 1.0](LICENSE)（[中文参考译文](LICENSE.zh-CN.md)，版权方：Zhuhai Kapros Trading Co.,Ltd.）授权。

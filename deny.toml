@@ -48,6 +48,10 @@ exceptions = [
     { allow = ["MPL-2.0"], crate = "smartstring" },
 ]
 
+[licenses.private]
+# Workspace crates are private (`publish = false`) and use a custom license-file.
+ignore = true
+
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"

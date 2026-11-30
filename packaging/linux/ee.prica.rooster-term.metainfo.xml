@@ -4,9 +4,9 @@
   <name>Rooster Term</name>
   <summary>SSH, telnet and serial terminal with tabs, SFTP and port forwarding</summary>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>MIT</project_license>
+  <project_license>LicenseRef-proprietary=https://github.com/alexleft/rooster-term/blob/main/LICENSE</project_license>
   <developer id="ee.prica">
-    <name>Martin Vooremäe</name>
+    <name>Zhuhai Kapros Trading Co.,Ltd.</name>
   </developer>
   <description>
     <p>

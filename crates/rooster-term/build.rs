@@ -50,10 +50,11 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Rooster Term"
+      VALUE "CompanyName", "Zhuhai Kapros Trading Co.,Ltd."
       VALUE "FileDescription", "Rooster Term"
       VALUE "FileVersion", "{version_str}"
       VALUE "InternalName", "rooster-term"
+      VALUE "LegalCopyright", "Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd."
       VALUE "OriginalFilename", "rooster-term.exe"
       VALUE "ProductName", "Rooster Term"
       VALUE "ProductVersion", "{version_str}"

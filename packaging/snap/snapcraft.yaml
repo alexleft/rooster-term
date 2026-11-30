@@ -7,7 +7,7 @@ name: rooster-term
 title: Rooster Term
 base: core24
 adopt-info: rooster-term
-license: MIT
+license: Proprietary
 grade: stable
 confinement: classic
 icon: staging/icon-256.png

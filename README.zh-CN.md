@@ -164,8 +164,13 @@ Rooster Term 不收集任何遥测数据。除您主动连接的远程主机与�
 
 如发现安全漏洞，请按 [SECURITY.zh-CN.md](SECURITY.zh-CN.md) 中的私密渠道报告。
 
-## 致谢与许可
+## 致谢与许可协议
 
-Rooster Term 基于 [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh) 发展而来。
+Rooster Term 基于 [rooste-ssh](https://github.com/rooste-ssh/rooste-ssh) 发展而来，原始 MIT 版权声明（`Copyright (c) 2026 Martin Vooremäe`）与许可文本完整保留于 [NOTICE](NOTICE)。
 
-基于 [MIT License](LICENSE) 开源。
+Copyright (c) 2026 Zhuhai Kapros Trading Co.,Ltd.
+
+本项目采用 **[Rooster Term 源码可用非商用许可协议 1.0](LICENSE)**（[中文参考译文](LICENSE.zh-CN.md)，法律效力以英文原版为准）：
+- **免费非商用：** 个人非商用、公立学校师生（用于非商用教学、学习与科研）、注册慈善及非营利组织（用于非商用公益活动）可免费使用官方发布版本。
+- **源码研究与个人自用修改：** 个人可阅读、研究、修改及自行编译源代码，但**仅限修改者本人个人非商用使用**；未经书面授权，禁止向第三方分发、再发布或销售任何原始或衍生版本。
+- **商业及机构授权：** 个人商用，以及企业、政府机构等非豁免组织的任何使用，均须事先向 Zhuhai Kapros Trading Co.,Ltd.（`alex@kapros.cn`）取得书面商业授权。
