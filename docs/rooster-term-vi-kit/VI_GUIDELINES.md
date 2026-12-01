@@ -6,6 +6,7 @@ This directory contains the complete brand visual identity assets for **`rooster
 
 ## 1. Directory Structure
 
+- `github-social-preview.png`: `1280×640` GitHub repository Social Media Preview (Open Graph) banner
 - `vi-board/`
   - `rooster-term-vi-system-board.jpg`: 16:9 full brand visual identity system board (primary brandmark, dark/light app icons, construction grid, color palette, and terminal mockup)
   - `rooster-term-app-icon-master.jpg`: 1:1 high-resolution Dark Mode master app icon render

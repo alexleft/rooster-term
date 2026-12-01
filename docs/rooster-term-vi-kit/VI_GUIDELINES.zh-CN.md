@@ -6,6 +6,7 @@
 
 ## 1. 目录结构
 
+- `github-social-preview.png`：`1280×640` GitHub 仓库社交分享预览图（Social Media Preview）
 - `vi-board/`
   - `rooster-term-vi-system-board.jpg`：16:9 完整品牌视觉识别系统展示板（含标志网格、深浅色图标、几何线框、色卡与终端界面样机）
   - `rooster-term-app-icon-master.jpg`：1:1 高清深色主图标母版渲染图
