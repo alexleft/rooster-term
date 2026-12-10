@@ -43,7 +43,7 @@ eframe = "0.37.0"
 egui = { version = "0.37.0", features = ["monochrome_emoji_fonts"] }
 egui_kittest = { version = "0.37.0", features = ["wgpu", "snapshot"] }
 insta = "1.49.0"
-egui_tiles = "0.18.0"
+egui_tiles = "0.19.0"
 hkdf = "0.13.0"
 keyring = "4.2.0"
 proptest = "1.12.0"
