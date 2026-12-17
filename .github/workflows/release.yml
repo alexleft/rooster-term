@@ -96,7 +96,13 @@ jobs:
           file target/release/rooster-term target/release/rooster-cli
       - name: Package deb and AppImage (x64)
         if: matrix.arch == 'x64'
-        run: cargo packager --release -p rooster-term --formats deb,appimage --target ${{ matrix.target }}
+        run: |
+          if ! cargo packager --release -p rooster-term --formats deb,appimage --target ${{ matrix.target }}; then
+            # Newer appimagetool rejects AppRun cached at 0744 by cargo-packager.
+            chmod 0755 "$HOME/.cache/.cargo-packager/AppImage"/AppRun-*
+            rm -rf target/packages/.cargo-packager/appimage/rooster-term.AppDir
+            cargo packager --release -p rooster-term --formats deb,appimage --target ${{ matrix.target }}
+          fi
       - name: Package deb (arm64)
         if: matrix.arch == 'arm64'
         run: cargo packager --release -p rooster-term --formats deb --target ${{ matrix.target }}
