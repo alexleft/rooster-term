@@ -5,6 +5,17 @@
 All notable changes to **Rooster Term** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and release versions strictly follow `major.minor.patch` ([Semantic Versioning](https://semver.org/)).
 
+## [0.7.3] - 2026-12-17
+
+### Added
+
+- **Connected Tab `tmux` Submenu:** Added a `tmux` submenu (`tmux -CC` and `tmux -CC attach`) to the right-click context menu of active SSH/terminal tabs, localized across all 10 supported languages.
+- **Updated Documentation & Visual Assets:** Refreshed bilingual README screenshots covering Vault onboarding, session management, `tmux -CC`, and SFTP, highlighted Vault Sync and `tmux` Control Mode, added macOS Gatekeeper quarantine guidance, and added a `1280×640` GitHub social preview asset.
+
+### Changed
+
+- **Dependencies & Compatibility:** Upgraded UI, SSH, and TLS dependencies (`egui` / `eframe` / `egui_kittest` `0.38.1`, `egui_tiles` `0.19.0`, `russh` `0.66.2` with explicit KEX/cipher/key-encryption features, `rustls` `0.23.49`, `serde` `1.0.230`, `serde_json` `1.0.157`), resolved yanked/advisory lockfile entries, and updated `rooster-testkit` Docker base images to `alpine:3.25`.
+
 ## [0.7.2] - 2026-12-01
 
 ### Added
@@ -46,6 +57,7 @@ The first **Rooster Term** (`rooster-term`) release iterated from [rooste-ssh](h
 - **Unified Visual Identity:** Designed the cartoon-geometric 3D-faceted colorful rooster mascot across the VI system board, vector SVGs, multi-size PNGs, `.ico`, and `icon-64.rgba`.
 - **Versioning Policy:** Bumped workspace version to `0.7.0` and standardized on `major.minor.patch` Semantic Versioning.
 
+[0.7.3]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.3
 [0.7.2]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.2
 [0.7.1]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.1
 [0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0

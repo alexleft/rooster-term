@@ -4,6 +4,17 @@
 
 本文件记录 **Rooster Term** 的所有重要变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号自 `v0.7.0` 起严格遵循 `major.minor.patch`（[语义化版本规范](https://semver.org/lang/zh-CN/)）。
 
+## [0.7.3] - 2026-12-17
+
+### 新增
+
+- **已连接标签页右键 `tmux` 子菜单：** 为已连接终端/SSH 标签页的右键菜单新增 `tmux` 子菜单（包含 `tmux -CC` 与 `tmux -CC attach`），并同步覆盖全部 10 种界面语言。
+- **文档截图与视觉资源更新：** 重绘双语 README 中的最新截图（保险库启用、会话创建与连接、`tmux -CC`、SFTP 面板等），突出介绍保险库同步与 `tmux` 控制模式亮点，补充 macOS 门禁（Gatekeeper）安全提示处理说明，并新增 `1280×640` GitHub 社交预览图。
+
+### 变更
+
+- **依赖升级与兼容性适配：** 升级 UI、SSH 与 TLS 核心依赖（`egui` / `eframe` / `egui_kittest` 至 `0.38.1`、`egui_tiles` 至 `0.19.0`、`russh` 至 `0.66.2` 并显式启用算法与密钥加密特性、`rustls` 至 `0.23.49`、`serde` 至 `1.0.230`、`serde_json` 至 `1.0.157`），修复被撤回/安全告警依赖锁定，并将 `rooster-testkit` 测试镜像基础环境升级至 `alpine:3.25`。
+
 ## [0.7.2] - 2026-12-01
 
 ### 新增
@@ -45,6 +56,7 @@
 - **统一视觉识别系统：** 将 VI 规范展示板、矢量 SVG、全尺寸透明 PNG、`.ico` 与 `icon-64.rgba` 统一为卡通几何多面体“五彩大公鸡”形象。
 - **版本管理规范：** 工作区版本号升级至 `0.7.0`，正式执行 `major.minor.patch` 语义化版本管理。
 
+[0.7.3]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.3
 [0.7.2]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.2
 [0.7.1]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.1
 [0.7.0]: https://github.com/alexleft/rooster-term/releases/tag/v0.7.0
