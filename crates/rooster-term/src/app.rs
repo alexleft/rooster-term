@@ -158,6 +158,8 @@ enum TabMenuAction {
     StopScript,
     OpenScriptsFolder,
     Reconnect,
+    TmuxStart,
+    TmuxAttach,
     TmuxNewWindow,
     TmuxDetach,
     TmuxSyncPanes,
@@ -463,6 +465,7 @@ impl egui_tiles::Behavior<SessionTab> for TabBehavior {
                 );
         }
         let ended = tab.has_ended();
+        let connected = tab.state == TabState::Connected;
         let logging = tab.log.is_some();
         let recording = tab.recording.is_some();
         let running_script = tab.script.is_some();
@@ -512,6 +515,12 @@ impl egui_tiles::Behavior<SessionTab> for TabBehavior {
                         tr("Open scripts folder"),
                         TabMenuAction::OpenScriptsFolder,
                     );
+                });
+            }
+            if connected && !is_tmux {
+                ui.menu_button(tr("tmux"), |ui| {
+                    item(ui, tr("Run tmux -CC"), TabMenuAction::TmuxStart);
+                    item(ui, tr("Run tmux -CC attach"), TabMenuAction::TmuxAttach);
                 });
             }
             if is_tmux_pane {
@@ -1602,6 +1611,18 @@ impl RoosterApp {
             TabMenuAction::Reconnect => {
                 if let Some(tab) = self.tab_mut(id) {
                     tab.reconnect();
+                }
+            }
+            TabMenuAction::TmuxStart | TabMenuAction::TmuxAttach => {
+                let cmd: &[u8] = match action {
+                    TabMenuAction::TmuxStart => b"tmux -CC\r",
+                    _ => b"tmux -CC attach\r",
+                };
+                if let Some(tab) = self.tab_mut(id)
+                    && tab.state == TabState::Connected
+                    && matches!(tab.tmux_role, TmuxRole::None)
+                {
+                    tab.send_input(cmd.to_vec());
                 }
             }
             TabMenuAction::TmuxNewWindow => {

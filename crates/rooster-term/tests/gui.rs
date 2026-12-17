@@ -2150,6 +2150,35 @@ fn about_dialog_shows_version_and_origin() {
     assert!(harness.state().dialog.is_none());
 }
 
+#[test]
+fn tab_context_menu_tmux_submenu_sends_commands() {
+    let f = Fixture::with_server();
+    let mut harness = harness(app_with(&f, vec![f.profile("one")]));
+    context_menu(&mut harness, "one", "Connect");
+    wait_for(&mut harness, "prompt", |app| screen_text(app).contains('$'));
+
+    let click_tmux_subitem = |harness: &mut Harness<'_, RoosterApp>, subitem: &str| {
+        last(harness, "one").hover();
+        settle(harness);
+        last(harness, "one").click_secondary();
+        settle(harness);
+        last(harness, "tmux").hover();
+        settle(harness);
+        last(harness, subitem).click();
+        settle(harness);
+    };
+
+    click_tmux_subitem(&mut harness, "Run tmux -CC");
+    wait_for(&mut harness, "tmux -CC sent", |app| {
+        screen_text(app).contains("tmux -CC")
+    });
+
+    click_tmux_subitem(&mut harness, "Run tmux -CC attach");
+    wait_for(&mut harness, "tmux -CC attach sent", |app| {
+        screen_text(app).contains("tmux -CC attach")
+    });
+}
+
 /// Icons must come from the bundled fonts: a symbol that only some system
 /// fonts have shows up as an empty box elsewhere.
 #[test]
