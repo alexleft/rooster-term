@@ -38,7 +38,7 @@ bip39 = { version = "3.0.0", features = ["zeroize"] }
 cbc = "0.2.1"
 chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 clap = { version = "4.6.7", features = ["derive"] }
-eframe = "0.37.0"
+eframe = "0.38.0"
 # The bundled icons (➕, ⟳, 📁, …), so they look the same on every system.
 egui = { version = "0.37.0", features = ["monochrome_emoji_fonts"] }
 egui_kittest = { version = "0.37.0", features = ["wgpu", "snapshot"] }
