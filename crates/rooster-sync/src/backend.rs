@@ -14,6 +14,7 @@ use crate::s3::S3Backend;
 use crate::webdav::WebDavBackend;
 
 /// Ensure `rustls` has the `ring` crypto provider installed before creating any `reqwest` client.
+#[allow(deprecated)] // Keep `ring` for cmake/nasm-free cross-compilation on Windows & Linux ARM64.
 pub fn init_tls_provider() {
     let _ = rustls::crypto::ring::default_provider().install_default();
 }
