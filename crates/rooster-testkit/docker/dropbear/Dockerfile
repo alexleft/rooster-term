@@ -1,6 +1,6 @@
 # Dropbear SSH server for interoperability tests. Build from
 # crates/rooster-testkit/docker. Test-only credentials: rooster/rooster.
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk add --no-cache dropbear \
     && mkdir -p /etc/dropbear \
